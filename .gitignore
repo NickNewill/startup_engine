@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data
+data/storage/*.json
+!data/storage/.gitkeep
+database/*.db
+!database/.gitkeep
+
+# Не игнорируем users.json и sessions.json, они нужны для работы
+# data/storage/users.json
+# data/storage/sessions.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Reports
+reports/*.pdf
+reports/*.xlsx
+exports/*
+!exports/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

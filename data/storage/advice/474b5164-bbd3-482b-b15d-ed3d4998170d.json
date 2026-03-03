@@ -1,0 +1,4024 @@
+[
+  {
+    "id": "6a2afd5f-d85f-4e66-956a-5fd3e008c5e7",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:07:46.715435",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "Не удалось подключиться к GigaChat. Проверьте настройки API.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n🔴 **Критические отклонения (1):**\n  • LTV: план 1000$, факт 500$ (↓ 50.0%)\n\n🟢 **В норме (5):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 5500$ (план 5000$)\n  • CAC: 300$ (план 500$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 5500,
+          "deviation_abs": 500,
+          "deviation_pct": 10.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 500,
+          "deviation_abs": -500,
+          "deviation_pct": -50.0,
+          "severity": "critical",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 300,
+          "deviation_abs": -200,
+          "deviation_pct": -40.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 1.6666666666666667,
+          "deviation_abs": 1.6666666666666667,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:07:46.718841"
+  },
+  {
+    "id": "b2b22d12-2ec1-43f5-a522-e2157a840d67",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:07:51.019696",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "Не удалось подключиться к GigaChat. Проверьте настройки API.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n🔴 **Критические отклонения (1):**\n  • LTV: план 1000$, факт 500$ (↓ 50.0%)\n\n🟢 **В норме (5):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 5500$ (план 5000$)\n  • CAC: 300$ (план 500$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 5500,
+          "deviation_abs": 500,
+          "deviation_pct": 10.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 500,
+          "deviation_abs": -500,
+          "deviation_pct": -50.0,
+          "severity": "critical",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 300,
+          "deviation_abs": -200,
+          "deviation_pct": -40.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 1.6666666666666667,
+          "deviation_abs": 1.6666666666666667,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:07:51.026952"
+  },
+  {
+    "id": "d3f2d401-95c5-49ec-a455-232298ce7101",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:40:30.031992",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.025,
+          "deviation_abs": -0.025,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:40:30.042917"
+  },
+  {
+    "id": "a14f13c3-977e-460d-ae70-462b8841050e",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:40:30.063638",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.025,
+          "deviation_abs": -0.025,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:40:30.085247"
+  },
+  {
+    "id": "a919facf-7612-4c9f-924b-00ce80fe39a1",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:15.878589",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 5000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 5000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 5,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:15.887392"
+  },
+  {
+    "id": "fb1b0327-e809-4578-98a8-75a590390500",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:15.900631",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 5000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 5000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 5,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:15.917589"
+  },
+  {
+    "id": "eb94e91a-b40e-4e05-a1a1-a7eb1efcb996",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:38.777877",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 6000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 6000,
+          "deviation_abs": 1000,
+          "deviation_pct": 20.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 6,
+          "deviation_abs": 1,
+          "deviation_pct": 20.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:38.793147"
+  },
+  {
+    "id": "baf2b765-2272-47b0-8155-36ac4f2f30a8",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:38.816864",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 6000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 6000,
+          "deviation_abs": 1000,
+          "deviation_pct": 20.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 6,
+          "deviation_abs": 1,
+          "deviation_pct": 20.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:38.839534"
+  },
+  {
+    "id": "463f9525-b453-42af-a556-2691d6303f3e",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:50.602076",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:50.610742"
+  },
+  {
+    "id": "6e441cef-eee9-4378-97bf-9d7d8ac09264",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:41:50.624708",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:41:50.652312"
+  },
+  {
+    "id": "7dffd1cd-565d-48bf-842a-53a352af8b6b",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:42:02.806397",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:42:02.822607"
+  },
+  {
+    "id": "2d600807-8959-4b28-8537-9ed16b514f1c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:42:03.087570",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:42:03.106382"
+  },
+  {
+    "id": "47ade161-f2f3-4d9e-a06e-a68ca57b52da",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:44:41.843978",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:44:41.855354"
+  },
+  {
+    "id": "25a709ef-479b-466c-82d7-ccaf3b990b8f",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:44:41.876122",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 7000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.015,
+          "deviation_abs": -0.035,
+          "deviation_pct": -70.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 7000,
+          "deviation_abs": 2000,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 250,
+          "deviation_abs": -250,
+          "deviation_pct": -50.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 4.0,
+          "deviation_abs": 4.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 7,
+          "deviation_abs": 2,
+          "deviation_pct": 40.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:44:41.899218"
+  },
+  {
+    "id": "f4aa21d0-643c-49c6-8399-065b7ee62890",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:04.424037",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 8000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 8000,
+          "deviation_abs": 3000,
+          "deviation_pct": 60.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 8,
+          "deviation_abs": 3,
+          "deviation_pct": 60.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:04.434957"
+  },
+  {
+    "id": "4dfdbeaf-5f2c-4007-b06c-c15d26731a36",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:04.455517",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 8000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 8000,
+          "deviation_abs": 3000,
+          "deviation_pct": 60.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 8,
+          "deviation_abs": 3,
+          "deviation_pct": 60.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:04.482218"
+  },
+  {
+    "id": "9d07e63a-945b-445b-b3c2-5ba039c54e8c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:21.925613",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 9000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 9000,
+          "deviation_abs": 4000,
+          "deviation_pct": 80.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 9,
+          "deviation_abs": 4,
+          "deviation_pct": 80.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:21.934876"
+  },
+  {
+    "id": "05ca2a15-1715-4c48-9b94-b026ebb706f4",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:21.951686",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 9000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 9000,
+          "deviation_abs": 4000,
+          "deviation_pct": 80.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "worsening",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 9,
+          "deviation_abs": 4,
+          "deviation_pct": 80.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:21.972177"
+  },
+  {
+    "id": "25c0c1e2-2e99-46bf-a121-e7fbf4e04b9b",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:27.364159",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:27.370529"
+  },
+  {
+    "id": "71b9a8be-4c19-44eb-9586-11d57bd038d3",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:45:27.456471",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:45:27.462570"
+  },
+  {
+    "id": "26befa16-5b31-41fb-b92e-d0134f33056c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:48:59.591910",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:48:59.610241"
+  },
+  {
+    "id": "da710f04-a863-4907-a342-9b8e1681357d",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:48:59.780628",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:48:59.792221"
+  },
+  {
+    "id": "21790c50-36f4-4ae1-82c3-2b2f4879fff6",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:55:27.775124",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:55:27.784968"
+  },
+  {
+    "id": "2d9a69c1-8228-4df1-a636-dc557160520c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T04:55:27.902933",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T04:55:27.910516"
+  },
+  {
+    "id": "5cac6f39-8f74-4ea5-8f7d-c74a44f0d65a",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T05:05:46.461224",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T05:05:46.473842"
+  },
+  {
+    "id": "1e285c1f-2056-4ed9-af0a-87d7bf277d83",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T05:05:46.609359",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T05:05:46.619214"
+  },
+  {
+    "id": "4dfdb12f-3a70-493e-9dff-9e77599a9b81",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T05:12:41.319088",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T05:12:41.335625"
+  },
+  {
+    "id": "e1703f3d-443c-43e4-a43a-a3ed76c0e828",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T05:12:41.440196",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T05:12:41.452245"
+  },
+  {
+    "id": "0a2b47dc-a76f-4cc4-8ce5-8adcffd3559c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T15:30:33.142818",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T15:30:33.162133"
+  },
+  {
+    "id": "f4040c63-269e-4249-88c3-38ef4eb3f9f5",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T15:30:33.657144",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T15:30:33.666280"
+  },
+  {
+    "id": "231b0ca6-0708-4f60-9d81-cfef5abf70c5",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T15:43:27.566089",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T15:43:27.581415"
+  },
+  {
+    "id": "49b9e35b-f613-4f20-8039-335313f8109f",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T15:43:27.695856",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T15:43:27.706149"
+  },
+  {
+    "id": "f23908f4-741e-4526-95be-7e34124bfa0e",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T16:17:39.680674",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T16:17:39.694509"
+  },
+  {
+    "id": "352c887a-1899-43b3-be75-c78558484140",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T16:17:39.942351",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T16:17:39.950700"
+  },
+  {
+    "id": "79d0a4f3-09e6-4158-84fd-46e3a486dee4",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T16:24:09.774304",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T16:24:09.787797"
+  },
+  {
+    "id": "141afd08-c57e-474e-8f13-f5b6ccdf75e4",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T16:24:09.933762",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T16:24:09.947673"
+  },
+  {
+    "id": "e1e59d65-3a77-48ac-a11f-dbe8fb0a8a38",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T20:07:41.379451",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T20:07:41.399470"
+  },
+  {
+    "id": "5bacf5a3-2912-43a1-93fc-f04f8202016e",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T20:07:41.647432",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T20:07:41.671499"
+  },
+  {
+    "id": "776d3879-7ed3-471d-9aff-7be1a5a924e8",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T21:50:51.504109",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T21:50:51.540901"
+  },
+  {
+    "id": "c5c97b6c-998f-4f54-81b9-91522f93a01c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T21:50:52.435660",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T21:50:52.442657"
+  },
+  {
+    "id": "b21ae4ab-51dc-4c8b-9675-ac0922ef702b",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T21:52:30.671162",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T21:52:30.679433"
+  },
+  {
+    "id": "d9c364b7-7435-458d-bee5-15010658206b",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T21:52:30.791506",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T21:52:30.797321"
+  },
+  {
+    "id": "a24e6787-f24d-45f9-9aaa-69a36d1ac2a1",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T22:16:21.349063",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T22:16:21.371298"
+  },
+  {
+    "id": "e1ed68dc-1fce-404d-8ba2-41cb08ee638c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-02T22:16:21.683794",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "improving",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {}
+    },
+    "created_at": "2026-03-02T22:16:21.713942"
+  },
+  {
+    "id": "518cea60-113b-4062-a672-a80e8aa2e28c",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-03T19:04:46.746301",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {},
+      "educational_content": {
+        "key_concepts": [],
+        "practical_tips": [
+          "Всегда считай unit-экономику прежде чем масштабироваться",
+          "Лучше 100 любящих клиентов, чем 1000 случайных",
+          "Churn - главный враг. Если он высокий - стопори всё и чини",
+          "Рост за счет удержания дешевле, чем за счет привлечения"
+        ],
+        "resources": []
+      }
+    },
+    "created_at": "2026-03-03T19:04:46.759116"
+  },
+  {
+    "id": "0ae461a3-eaab-4a4c-898b-916536d361a6",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "date": "2026-03-03T19:04:46.778855",
+    "category": "plan_fact_analysis",
+    "title": "План-факт анализ за monthly",
+    "content": "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах.",
+    "metadata": {
+      "summary": "📊 **План-факт анализ**\n\n\n🟢 **В норме (6):**\n  • Churn Rate: 0% (план 0%)\n  • MRR: 10000$ (план 5000$)\n  • LTV: 1000$ (план 1000$)\n",
+      "deviations": [
+        {
+          "metric": "churn",
+          "metric_name_ru": "Churn Rate",
+          "planned": 0.05,
+          "actual": 0.0,
+          "deviation_abs": -0.05,
+          "deviation_pct": -100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "%"
+        },
+        {
+          "metric": "mrr",
+          "metric_name_ru": "MRR",
+          "planned": 5000,
+          "actual": 10000,
+          "deviation_abs": 5000,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv",
+          "metric_name_ru": "LTV",
+          "planned": 1000,
+          "actual": 1000,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "cac",
+          "metric_name_ru": "CAC",
+          "planned": 500,
+          "actual": 500,
+          "deviation_abs": 0,
+          "deviation_pct": 0.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "$"
+        },
+        {
+          "metric": "ltv_cac_ratio",
+          "metric_name_ru": "LTV/CAC Ratio",
+          "planned": 0,
+          "actual": 2.0,
+          "deviation_abs": 2.0,
+          "deviation_pct": 100,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": "x"
+        },
+        {
+          "metric": "customers",
+          "metric_name_ru": "Customers",
+          "planned": 5,
+          "actual": 10,
+          "deviation_abs": 5,
+          "deviation_pct": 100.0,
+          "severity": "good",
+          "trend": "stable",
+          "recommendation": "",
+          "unit": ""
+        }
+      ],
+      "suggested_adjustments": {},
+      "educational_content": {
+        "key_concepts": [],
+        "practical_tips": [
+          "Всегда считай unit-экономику прежде чем масштабироваться",
+          "Лучше 100 любящих клиентов, чем 1000 случайных",
+          "Churn - главный враг. Если он высокий - стопори всё и чини",
+          "Рост за счет удержания дешевле, чем за счет привлечения"
+        ],
+        "resources": []
+      }
+    },
+    "created_at": "2026-03-03T19:04:46.788640"
+  }
+]

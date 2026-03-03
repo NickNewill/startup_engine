@@ -1,0 +1,383 @@
+[
+  {
+    "date": "2026-03-02T04:05:14.656331",
+    "period": "monthly",
+    "mrr": 500,
+    "customers": 5,
+    "cac": 250,
+    "ltv": 100,
+    "churn": 0.0,
+    "ltv_cac_ratio": 0.4,
+    "cash_balance": 5000,
+    "monthly_burn": 1000,
+    "notes": "наняли разраба",
+    "recorded_by": "user",
+    "id": "2efe77c7-3620-45d6-8a95-c50b29bf1462",
+    "timestamp": "2026-03-02T04:05:14.661211"
+  },
+  {
+    "date": "2026-03-02T04:06:42.262984",
+    "period": "monthly",
+    "mrr": 5500,
+    "customers": 10,
+    "cac": 300,
+    "ltv": 500,
+    "churn": 0.0,
+    "ltv_cac_ratio": 1.6666666666666667,
+    "cash_balance": 4000,
+    "monthly_burn": 1000,
+    "notes": "",
+    "recorded_by": "user",
+    "id": "c98007fb-52e0-4c4e-80ee-6e1526b14700",
+    "timestamp": "2026-03-02T04:06:42.273913"
+  },
+  {
+    "date": "2026-03-02T04:07:42.044771",
+    "period": "monthly",
+    "mrr": 10000,
+    "customers": 10,
+    "cac": 500,
+    "ltv": 1000,
+    "churn": 0.025,
+    "ltv_cac_ratio": 2.0,
+    "cash_balance": 6500,
+    "monthly_burn": 1000,
+    "notes": "",
+    "recorded_by": "user",
+    "id": "e21c8b24-495a-4efd-ab43-e393c248dd25",
+    "timestamp": "2026-03-02T04:07:42.052494"
+  },
+  {
+    "date": "2026-03-02T04:40:30.001418",
+    "period": "monthly",
+    "mrr": 5000,
+    "customers": 5,
+    "cac": 250,
+    "ltv": 1000,
+    "churn": 0.015,
+    "ltv_cac_ratio": 4.0,
+    "cash_balance": 5000,
+    "monthly_burn": 1000,
+    "period_start": "2026-01-01T00:00:00",
+    "period_end": "2026-01-31T00:00:00",
+    "period_display": "01.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "127390df-f7bf-4336-bc79-6259daeb7ba1",
+    "timestamp": "2026-03-02T04:40:30.016388"
+  },
+  {
+    "date": "2026-03-02T04:41:15.856377",
+    "period": "monthly",
+    "mrr": 6000,
+    "customers": 6,
+    "cac": 250,
+    "ltv": 1000,
+    "churn": 0.015,
+    "ltv_cac_ratio": 4.0,
+    "cash_balance": 4500,
+    "monthly_burn": 1000,
+    "period_start": "2026-02-01T00:00:00",
+    "period_end": "2026-02-28T00:00:00",
+    "period_display": "02.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "3c4211a7-aa6a-4a32-8a82-0d52aef9ce3a",
+    "timestamp": "2026-03-02T04:41:15.864690"
+  },
+  {
+    "date": "2026-03-02T04:41:38.741524",
+    "period": "monthly",
+    "mrr": 7000,
+    "customers": 7,
+    "cac": 250,
+    "ltv": 1000,
+    "churn": 0.015,
+    "ltv_cac_ratio": 4.0,
+    "cash_balance": 4500,
+    "monthly_burn": 1000,
+    "period_start": "2026-03-01T00:00:00",
+    "period_end": "2026-03-31T00:00:00",
+    "period_display": "03.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "a2836781-4b3b-4228-a51e-6dceb2d1ca9d",
+    "timestamp": "2026-03-02T04:41:38.762415"
+  },
+  {
+    "date": "2026-03-02T04:41:50.571651",
+    "period": "monthly",
+    "mrr": 7000,
+    "customers": 7,
+    "cac": 250,
+    "ltv": 1000,
+    "churn": 0.015,
+    "ltv_cac_ratio": 4.0,
+    "cash_balance": 4500,
+    "monthly_burn": 1000,
+    "period_start": "2026-03-01T00:00:00",
+    "period_end": "2026-03-31T00:00:00",
+    "period_display": "03.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "b140edff-e439-4dfb-8454-cfb3faf11847",
+    "timestamp": "2026-03-02T04:41:50.584957"
+  },
+  {
+    "date": "2026-03-02T04:44:41.823023",
+    "period": "monthly",
+    "mrr": 8000,
+    "customers": 8,
+    "cac": 500,
+    "ltv": 1000,
+    "churn": 0.0,
+    "ltv_cac_ratio": 2.0,
+    "cash_balance": 3500,
+    "monthly_burn": 1500,
+    "period_start": "2026-03-01T00:00:00",
+    "period_end": "2026-03-31T00:00:00",
+    "period_display": "03.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "58050634-a674-4061-80d9-2a9ec5f94fe7",
+    "timestamp": "2026-03-02T04:44:41.830527"
+  },
+  {
+    "date": "2026-03-02T04:45:04.401717",
+    "period": "monthly",
+    "mrr": 9000,
+    "customers": 9,
+    "cac": 500,
+    "ltv": 1000,
+    "churn": 0.0,
+    "ltv_cac_ratio": 2.0,
+    "cash_balance": 2500,
+    "monthly_burn": 1500,
+    "period_start": "2026-04-01T00:00:00",
+    "period_end": "2026-04-30T00:00:00",
+    "period_display": "04.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "6a91f31c-8a83-48e7-a8eb-5427dced4354",
+    "timestamp": "2026-03-02T04:45:04.411284"
+  },
+  {
+    "date": "2026-03-02T04:45:21.898434",
+    "period": "monthly",
+    "mrr": 10000,
+    "customers": 10,
+    "cac": 500,
+    "ltv": 1000,
+    "churn": 0.0,
+    "ltv_cac_ratio": 2.0,
+    "cash_balance": 2500,
+    "monthly_burn": 1500,
+    "period_start": "2026-05-01T00:00:00",
+    "period_end": "2026-05-31T00:00:00",
+    "period_display": "05.2026",
+    "notes": "",
+    "recorded_by": "user",
+    "id": "091efab2-8944-4034-bfcd-717b10b4590e",
+    "timestamp": "2026-03-02T04:45:21.912903"
+  },
+  {
+    "date": "2026-03-03T19:04:46.724522",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 4000.0
+      },
+      "customers": {
+        "total_paying_customers": 4,
+        "new_customers_last_month": 4,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 250.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "",
+    "recorded_by": "user",
+    "id": "695a66f0-538c-40bf-aed0-6fce222e1198",
+    "timestamp": "2026-03-03T19:04:46.734669"
+  },
+  {
+    "date": "2026-03-03T19:41:44.040154",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 1000.0
+      },
+      "customers": {
+        "total_paying_customers": 1,
+        "new_customers_last_month": 1,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "первый месяц",
+    "recorded_by": "user",
+    "id": "fd994bf3-9683-4a35-8eca-e0ff0c3de34f",
+    "timestamp": "2026-03-03T19:41:44.054327"
+  },
+  {
+    "date": "2026-03-03T19:42:14.172324",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 2000.0
+      },
+      "customers": {
+        "total_paying_customers": 2,
+        "new_customers_last_month": 2,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "второй  месяц",
+    "recorded_by": "user",
+    "id": "34da1877-68f1-47fc-813f-79b74b79fced",
+    "timestamp": "2026-03-03T19:42:14.185162"
+  },
+  {
+    "date": "2026-03-03T19:42:33.402379",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 3000.0
+      },
+      "customers": {
+        "total_paying_customers": 3,
+        "new_customers_last_month": 3,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "3  месяц",
+    "recorded_by": "user",
+    "id": "61999b59-9424-4705-af8d-e42e3659272f",
+    "timestamp": "2026-03-03T19:42:33.418946"
+  },
+  {
+    "date": "2026-03-03T19:42:52.268711",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 4000.0
+      },
+      "customers": {
+        "total_paying_customers": 4,
+        "new_customers_last_month": 4,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "4  месяц",
+    "recorded_by": "user",
+    "id": "f7c6875d-b84e-49c7-b8ca-71f6449fe625",
+    "timestamp": "2026-03-03T19:42:52.279243"
+  },
+  {
+    "date": "2026-03-03T19:43:10.070651",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 5000.0
+      },
+      "customers": {
+        "total_paying_customers": 5,
+        "new_customers_last_month": 5,
+        "lost_customers_last_month": 0
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "5 месяц",
+    "recorded_by": "user",
+    "id": "2c3bf5bc-bfbe-4f9d-b25b-57af5a8b34e7",
+    "timestamp": "2026-03-03T19:43:10.081460"
+  },
+  {
+    "date": "2026-03-03T19:43:22.751343",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 6000.0
+      },
+      "customers": {
+        "total_paying_customers": 6,
+        "new_customers_last_month": 6,
+        "lost_customers_last_month": 2
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "5 месяц",
+    "recorded_by": "user",
+    "id": "1765f6bc-a555-4ffd-853f-5142cf0e2ed1",
+    "timestamp": "2026-03-03T19:43:22.761428"
+  },
+  {
+    "date": "2026-03-03T19:43:39.271711",
+    "period": "monthly",
+    "raw_data": {
+      "mrr": {
+        "current_mrr": 7000.0
+      },
+      "customers": {
+        "total_paying_customers": 7,
+        "new_customers_last_month": 7,
+        "lost_customers_last_month": 3
+      },
+      "retention_data": {
+        "have_cohort_data": false
+      },
+      "costs": {
+        "variable_costs_per_customer": 200.0,
+        "fixed_costs_monthly": 1000.0
+      }
+    },
+    "notes": "6 месяц",
+    "recorded_by": "user",
+    "id": "c74ea880-71ce-4312-9e6f-00f3dbbbfa06",
+    "timestamp": "2026-03-03T19:43:39.300433"
+  }
+]

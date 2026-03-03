@@ -1,0 +1,20 @@
+[
+  {
+    "id": "faa822bd-130c-4f6e-b9ff-20fffe04e3b8",
+    "company_id": "13a5aa5e-312f-4f8c-b53f-ce4523e32797",
+    "name": "План развития seed",
+    "period": "квартал",
+    "goals": [
+      "Валидировать гипотезы",
+      "Найти первых клиентов",
+      "Product-market fit"
+    ],
+    "targets": {
+      "mrr": 0,
+      "customers": 0,
+      "churn": 0
+    },
+    "created_at": "2026-03-04T03:14:14.162798",
+    "status": "active"
+  }
+]

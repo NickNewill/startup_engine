@@ -1,0 +1,105 @@
+[
+  {
+    "id": "1437adef-6053-4768-8c85-be395fe38b34",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "name": "План развития",
+    "period": "месяц",
+    "goals": [
+      "Увеличить MRR",
+      "Снизить CAC",
+      "Улучшить retention"
+    ],
+    "targets": {
+      "mrr": 5000,
+      "cac": 500,
+      "churn": 0.05,
+      "customers": 5,
+      "ltv": 1000
+    },
+    "created_at": "2026-03-02T02:38:15.305436",
+    "status": "active"
+  },
+  {
+    "id": "823bf78e-19ac-4c56-a10e-d922688fb506",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "name": "План развития",
+    "period": "год",
+    "goals": [
+      "Увеличить MRR",
+      "Снизить CAC",
+      "Улучшить retention"
+    ],
+    "targets": {
+      "mrr": 20000,
+      "cac": 500,
+      "churn": 0.05,
+      "customers": 200,
+      "ltv": 1000
+    },
+    "created_at": "2026-03-02T02:39:36.270418",
+    "status": "active"
+  },
+  {
+    "id": "42c0ab4e-5c2c-4331-a7f2-83b3e81976af",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "name": "План развития",
+    "period": "месяц",
+    "goals": [
+      "Увеличить MRR",
+      "Снизить CAC",
+      "Улучшить retention"
+    ],
+    "targets": {
+      "mrr": 1000000,
+      "cac": 1500,
+      "churn": 0.05,
+      "customers": 1000,
+      "ltv": 5000
+    },
+    "created_at": "2026-03-03T00:19:38.704436",
+    "status": "active"
+  },
+  {
+    "id": "63992b8c-a690-40eb-972c-378eb9e1cd81",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "name": "План развития",
+    "period": "год",
+    "stage": "seed",
+    "goals": [
+      "Общее количество клиентов 1000",
+      "Маржинальность 50%",
+      "Отток Клиентов не более 5"
+    ],
+    "targets": {
+      "mrr.current_mrr": 10000.0,
+      "customers.total_paying_customers": 1000.0,
+      "customers.new_customers_last_month": 10.0,
+      "customers.lost_customers_last_month": 3.0,
+      "costs.variable_costs_per_customer": 250.0,
+      "costs.fixed_costs_monthly": 1500.0
+    },
+    "created_at": "2026-03-03T18:23:41.506490",
+    "status": "active"
+  },
+  {
+    "id": "74a9c61f-8c9c-4a02-9119-391dd3ac955d",
+    "company_id": "474b5164-bbd3-482b-b15d-ed3d4998170d",
+    "name": "План развития",
+    "period": "год",
+    "stage": "seed",
+    "goals": [
+      "Цель 1",
+      "Цель 2",
+      "Цель 3"
+    ],
+    "targets": {
+      "mrr": 500000.0,
+      "customers": 1000.0,
+      "cac": 250.0,
+      "ltv": 500.0,
+      "churn": 2.5
+    },
+    "created_at": "2026-03-03T19:40:46.171516",
+    "status": "active"
+  }
+]

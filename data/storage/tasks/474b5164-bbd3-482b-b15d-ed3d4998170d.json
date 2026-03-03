@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-02T04:43:24.537665",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-02T04:43:55.400365"
+  },
+  {
+    "id": "2",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-02T04:43:28.437557",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-02T04:43:59.047554"
+  },
+  {
+    "id": "3",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-02T04:43:31.220901",
+    "category": "general",
+    "metrics_to_track": []
+  },
+  {
+    "id": "4",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-02T20:25:16.486312",
+    "category": "general",
+    "metrics_to_track": []
+  }
+]

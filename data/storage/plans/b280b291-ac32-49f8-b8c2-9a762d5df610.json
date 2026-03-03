@@ -1,0 +1,42 @@
+[
+  {
+    "id": "b1b585f1-310c-43d8-91b0-9e901abb7196",
+    "company_id": "b280b291-ac32-49f8-b8c2-9a762d5df610",
+    "name": "План развития2",
+    "period": "год",
+    "stage": "pre_seed",
+    "goals": [
+      "Увеличить ключевые метрики"
+    ],
+    "targets": {
+      "margin": 500.0,
+      "cr": 2.0,
+      "cac_overall": 250.0,
+      "payback_period": 2.0
+    },
+    "created_at": "2026-03-03T02:45:26.531598",
+    "status": "active"
+  },
+  {
+    "id": "bc99b673-f587-4981-96f4-e5cbdf6b3cff",
+    "company_id": "b280b291-ac32-49f8-b8c2-9a762d5df610",
+    "name": "План развития",
+    "period": "год",
+    "stage": "pre_seed",
+    "goals": [
+      "Достичь количество клиентов 1000",
+      "Окупаемость проекта через 1 год",
+      "Рентабельность бизнеса 50%"
+    ],
+    "targets": {
+      "sales_fact.total_customers": 1000.0,
+      "sales_fact.total_revenue": 1000000.0,
+      "sales_fact.average_check": 1000.0,
+      "sales_fact.cost_price_fact": 250.0,
+      "leads_fact.total_leads": 1500.0,
+      "marketing_fact.total_ad_spent": 10000.0
+    },
+    "created_at": "2026-03-03T18:07:07.892796",
+    "status": "active"
+  }
+]
