@@ -30,6 +30,9 @@ database/*.db
 .env
 .env.local
 .env.*.local
+.streamlit/secrets.toml
+ *.db
+ __pycache__
 
 # Logs
 logs/

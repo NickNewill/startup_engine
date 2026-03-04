@@ -9,6 +9,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from datetime import datetime, timedelta
 import json
+import logging
 
 from core.engine import StartupEngine
 from utils.visualizer import create_dashboard, create_cohort_heatmap, create_runway_gauge
@@ -18,6 +19,9 @@ from config.constants import StartupStage
 from core.plan_analyzer import PlanFactAnalyzer
 from core.stage_data_validator import StageDataValidator, StageMetricsCalculator
 
+# Настройка логирования
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 # Конфигурация страницы
 st.set_page_config(
@@ -43,6 +47,8 @@ if 'engine' not in st.session_state:
     st.session_state.show_delete_plan = False
     st.session_state.nav_page = "Главный дашборд"
     st.session_state.form_data = {}
+    st.session_state.last_analysis = None  # Для хранения последнего анализа
+    st.session_state.ai_analyses = []  # Для хранения истории AI-анализов
 
 engine = st.session_state.engine
 
@@ -89,7 +95,7 @@ with st.sidebar:
     st.markdown("---")
     
     # Кнопка выхода
-    if st.button("🚪 Выйти", key="logout_btn", width='stretch'):
+    if st.button("🚪 Выйти", key="logout_btn"):
         logout()
     
     st.markdown("---")
@@ -113,19 +119,22 @@ with st.sidebar:
             st.session_state.current_company_id = selected_company
             engine.load_company(selected_company)
             st.rerun()
+        
+        # Кнопки управления компаниями
+        col1, col2 = st.columns(2)
+        with col1:
+            if st.button("➕ Новая", key="new_company_btn"):
+                st.session_state.show_new_company = True
+        with col2:
+            if st.button("🗑️ Удалить", key="delete_company_btn"):
+                if st.session_state.current_company_id:
+                    st.session_state.show_delete_company = True
     else:
         st.info("У вас пока нет компаний")
         st.session_state.current_company_id = None
-    
-    # Кнопки управления компаниями
-    col1, col2 = st.columns(2)
-    with col1:
-        if st.button("➕ Новая", key="new_company_btn", width='stretch'):
+        # Кнопка создания первой компании
+        if st.button("➕ Создать первую компанию", key="create_first_company_btn"):
             st.session_state.show_new_company = True
-    with col2:
-        if st.button("🗑️ Удалить", key="delete_company_btn", width='stretch'):
-            if st.session_state.current_company_id:
-                st.session_state.show_delete_company = True
 
     st.markdown("---")
 
@@ -147,23 +156,26 @@ with st.sidebar:
             
             if selected_plan != st.session_state.current_plan_id:
                 st.session_state.current_plan_id = selected_plan
+            
+            # Кнопки управления планами
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                if st.button("➕", key="new_plan_btn", help="Новый план"):
+                    st.session_state.show_new_plan = True
+            with col2:
+                if st.button("✏️", key="edit_plan_btn", help="Редактировать"):
+                    if st.session_state.current_plan_id:
+                        st.session_state.show_edit_plan = True
+            with col3:
+                if st.button("🗑️", key="delete_plan_btn", help="Удалить"):
+                    if st.session_state.current_plan_id:
+                        st.session_state.show_delete_plan = True
         else:
             st.info("Нет планов")
             st.session_state.current_plan_id = None
-        
-        # Кнопки управления планами
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            if st.button("➕", key="new_plan_btn", width='stretch', help="Новый план"):
+            # Кнопка создания первого плана
+            if st.button("➕ Создать первый план", key="create_first_plan_btn"):
                 st.session_state.show_new_plan = True
-        with col2:
-            if st.button("✏️", key="edit_plan_btn", width='stretch', help="Редактировать"):
-                if st.session_state.current_plan_id:
-                    st.session_state.show_edit_plan = True
-        with col3:
-            if st.button("🗑️", key="delete_plan_btn", width='stretch', help="Удалить"):
-                if st.session_state.current_plan_id:
-                    st.session_state.show_delete_plan = True
 
     st.markdown("---")
     
@@ -234,9 +246,9 @@ if st.session_state.get('show_new_company', False):
             
             col1, col2 = st.columns(2)
             with col1:
-                submitted = st.form_submit_button("✅ Создать", width='stretch')
+                submitted = st.form_submit_button("✅ Создать")
             with col2:
-                cancelled = st.form_submit_button("❌ Отмена", width='stretch')
+                cancelled = st.form_submit_button("❌ Отмена")
             
             if submitted and new_name:
                 company_id = engine.create_company(
@@ -256,7 +268,7 @@ if st.session_state.get('show_new_company', False):
                 st.rerun()
 
 # Модальное окно для удаления компании
-if st.session_state.get('show_delete_company', False):
+if st.session_state.get('show_delete_company', False) and companies:
     with st.popover("### Удалить компанию?"):
         with st.form("delete_company_form"):
             company_name = company_names.get(st.session_state.current_company_id, '') if companies else ''
@@ -265,9 +277,9 @@ if st.session_state.get('show_delete_company', False):
             
             col1, col2 = st.columns(2)
             with col1:
-                confirmed = st.form_submit_button("✅ Да, удалить", width='stretch')
+                confirmed = st.form_submit_button("✅ Да, удалить")
             with col2:
-                cancelled = st.form_submit_button("❌ Нет", width='stretch')
+                cancelled = st.form_submit_button("❌ Нет")
             
             if confirmed:
                 engine.delete_company(st.session_state.current_company_id)
@@ -390,9 +402,9 @@ if st.session_state.get('show_new_plan', False):
             
             col1, col2 = st.columns(2)
             with col1:
-                submitted = st.form_submit_button("✅ Создать", width='stretch')
+                submitted = st.form_submit_button("✅ Создать")
             with col2:
-                cancelled = st.form_submit_button("❌ Отмена", width='stretch')
+                cancelled = st.form_submit_button("❌ Отмена")
             
             if submitted:
                 plan_id = engine.create_plan(
@@ -512,9 +524,9 @@ if st.session_state.get('show_edit_plan', False) and st.session_state.current_pl
                 
                 col1, col2 = st.columns(2)
                 with col1:
-                    submitted = st.form_submit_button("✅ Сохранить", width='stretch')
+                    submitted = st.form_submit_button("✅ Сохранить")
                 with col2:
-                    cancelled = st.form_submit_button("❌ Отмена", width='stretch')
+                    cancelled = st.form_submit_button("❌ Отмена")
                 
                 if submitted:
                     engine.update_plan(
@@ -540,9 +552,9 @@ if st.session_state.get('show_delete_plan', False):
             
             col1, col2 = st.columns(2)
             with col1:
-                confirmed = st.form_submit_button("✅ Да, удалить", width='stretch')
+                confirmed = st.form_submit_button("✅ Да, удалить")
             with col2:
-                cancelled = st.form_submit_button("❌ Нет", width='stretch')
+                cancelled = st.form_submit_button("❌ Нет")
             
             if confirmed:
                 engine.delete_plan(st.session_state.current_plan_id)
@@ -572,7 +584,7 @@ if not st.session_state.current_company_id:
     """)
     
     # Кнопка вне формы
-    if st.button("🚀 Загрузить демо-данные", key="load_demo_btn", width='stretch'):
+    if st.button("🚀 Загрузить демо-данные", key="load_demo_btn"):
         engine.load_demo_data()
         companies = engine.get_all_companies()
         if companies:
@@ -640,7 +652,7 @@ else:
         history = engine.get_metrics_history()
         if history:
             fig = create_dashboard(history, metrics)
-            st.plotly_chart(fig, width='stretch')
+            st.plotly_chart(fig)  # Убрали use_container_width
         else:
             st.info("Нет данных для отображения")
         
@@ -652,7 +664,7 @@ else:
                     runway_months=runway.get('months', 0),
                     stage=stage
                 )
-                st.plotly_chart(runway_fig, width='stretch')
+                st.plotly_chart(runway_fig)  # Убрали use_container_width
         
         st.subheader("🤖 AI-рекомендации")
         recommendations = engine.get_recommendations(limit=3)
@@ -705,19 +717,15 @@ else:
                             progress_found = False
                             for target_key, target_value in targets.items():
                                 if target_value > 0 and not isinstance(target_value, list):
-                                    # ИСПОЛЬЗУЕМ МЕТОД _extract_metric_value
                                     if hasattr(analyzer, '_extract_metric_value'):
                                         actual_value = analyzer._extract_metric_value(raw_data, target_key)
                                     else:
-                                        # Fallback для обратной совместимости
                                         actual_value = None
-                                        # Прямой поиск в raw_data
                                         if target_key in raw_data:
                                             val = raw_data.get(target_key)
                                             if isinstance(val, (int, float)):
                                                 actual_value = float(val)
                                         
-                                        # Поиск во вложенных структурах
                                         if actual_value is None:
                                             parts = target_key.split('.')
                                             current = raw_data
@@ -731,12 +739,10 @@ else:
                                             if valid and isinstance(current, (int, float)):
                                                 actual_value = float(current)
                                     
-                                    # Если нашли числовое значение
                                     if actual_value is not None and isinstance(actual_value, (int, float)):
                                         progress_found = True
                                         progress = (actual_value / target_value) * 100
                                         
-                                        # Определяем единицу измерения
                                         unit = ""
                                         if any(metric in target_key.lower() for metric in ['mrr', 'cac', 'ltv', 'revenue']):
                                             unit = "$"
@@ -790,6 +796,44 @@ else:
             stage = company_metrics.get('stage', 'pre_seed')
             
             st.info(f"**Текущая стадия:** {stage_options.get(stage, stage)}")
+            
+            # ========== ИСТОРИЯ ПРЕДЫДУЩИХ ВВОДОВ ==========
+            with st.expander("📜 История предыдущих вводов", expanded=False):
+                history = engine.get_metrics_history()
+                if history and len(history) > 0:
+                    # Показываем последние 10 записей
+                    for i, entry in enumerate(reversed(history[-10:])):
+                        entry_date = datetime.fromisoformat(entry['date']).strftime('%d.%m.%Y')
+                        period = entry.get('period', 'месяц')
+                        
+                        with st.container():
+                            st.markdown(f"**📅 {entry_date} ({period})**")
+                            
+                            # Показываем ключевые метрики из этой записи
+                            cols = st.columns(4)
+                            metrics_to_show = ['mrr', 'customers', 'cac', 'churn']
+                            
+                            col_idx = 0
+                            for metric in metrics_to_show:
+                                if metric in entry:
+                                    with cols[col_idx % 4]:
+                                        if metric == 'churn':
+                                            st.metric(metric.upper(), f"{entry[metric]*100:.1f}%")
+                                        elif metric in ['mrr', 'cac']:
+                                            st.metric(metric.upper(), f"${entry[metric]:,.0f}")
+                                        else:
+                                            st.metric(metric.upper(), f"{entry[metric]:,.0f}")
+                                    col_idx += 1
+                            
+                            if entry.get('notes'):
+                                st.caption(f"📝 {entry['notes']}")
+                            
+                            if i < len(history[-10:]) - 1:
+                                st.markdown("---")
+                else:
+                    st.info("Нет истории ввода данных")
+            
+            st.markdown("---")
             
             st.subheader("📅 Периодичность и период ввода")
             
@@ -1369,9 +1413,9 @@ else:
                 
                 col1, col2 = st.columns(2)
                 with col1:
-                    submitted = st.form_submit_button("💾 Сохранить данные", width='stretch')
+                    submitted = st.form_submit_button("💾 Сохранить данные")
                 with col2:
-                    preview = st.form_submit_button("👁️ Предпросмотр анализа", width='stretch')
+                    preview = st.form_submit_button("👁️ Предпросмотр анализа")
                 
                 if submitted or preview:
                     errors = StageDataValidator.validate_stage_data(stage, collected_data)
@@ -1415,8 +1459,15 @@ else:
                                 with st.expander("📋 Отладочная информация (сохраненные данные)"):
                                     st.json(collected_data)
                                 
+                                # Получаем анализ и сохраняем в session_state
                                 analysis = analyzer.analyze_last_entry()
                                 if analysis:
+                                    st.session_state.last_analysis = analysis
+                                    # Добавляем в историю анализов
+                                    if 'ai_analyses' not in st.session_state:
+                                        st.session_state.ai_analyses = []
+                                    st.session_state.ai_analyses.append(analysis)
+                                    
                                     st.markdown("---")
                                     
                                     st.subheader("📊 Результаты анализа")
@@ -1437,40 +1488,6 @@ else:
                                             )
                                         i += 1
                                     
-                                    with st.expander("🤖 AI-анализ и рекомендации", expanded=True):
-                                        if analysis.ai_advice:
-                                            # Проверяем, является ли ai_advice строкой
-                                            if isinstance(analysis.ai_advice, str):
-                                                # Если это строка, просто отображаем её
-                                                st.markdown(analysis.ai_advice)
-                                            else:
-                                                st.markdown(str(analysis.ai_advice))
-                                        else:
-                                            st.info("Нет данных для анализа")
-                                    
-                                    if analysis.educational_content:
-                                        with st.expander("🎓 Обучающий модуль", expanded=True):
-                                            edu = analysis.educational_content
-                                            
-                                            st.markdown("#### 📚 Ключевые понятия")
-                                            for concept in edu.key_concepts:
-                                                st.markdown(f"**{concept.get('metric', '')}**")
-                                                st.markdown(f"_{concept.get('explanation', '')}_")
-                                                st.markdown(f"👉 {concept.get('what_to_do', '')}")
-                                                st.markdown("---")
-                                            
-                                            st.markdown("#### 💡 Практические советы")
-                                            for tip in edu.practical_tips:
-                                                st.markdown(f"• {tip}")
-                                            
-                                            if edu.resources:
-                                                st.markdown("#### 📖 Рекомендованные материалы")
-                                                for resource in edu.resources:
-                                                    title = resource.get('title', '')
-                                                    author = resource.get('author', '') if resource.get('author') else ''
-                                                    type_ = resource.get('type', '')
-                                                    st.markdown(f"• **{title}** {f'— {author}' if author else ''} ({type_})")
-                                    
                                     if analysis.suggested_adjustments:
                                         with st.expander("📈 Предложения по корректировке плана"):
                                             st.write("На основе последних данных AI предлагает скорректировать план:")
@@ -1490,21 +1507,19 @@ else:
                                                         f"{change:+,.0f} ({change_pct:+.1f}%)"
                                                     )
                                             
-                                            # ИСПРАВЛЕНИЕ: используем form_submit_button внутри формы
                                             col1, col2 = st.columns(2)
                                             with col1:
-                                                accept = st.form_submit_button("✅ Принять корректировки", key="accept_adjustments_btn", width='stretch')
+                                                accept = st.form_submit_button("✅ Принять корректировки", key="accept_adjustments_btn")
                                                 if accept:
                                                     if analyzer.apply_adjustments(analysis.suggested_adjustments, 'user_accepted'):
                                                         st.success("✅ План успешно обновлен!")
-                                                        # Принудительно перезагружаем данные
                                                         st.session_state.engine.load_company(st.session_state.current_company_id)
                                                         st.session_state.engine.history = st.session_state.engine.repo.load_company_history(st.session_state.current_company_id)
                                                         st.rerun()
                                                     else:
                                                         st.error("❌ Не удалось обновить план")
                                             with col2:
-                                                edit = st.form_submit_button("✏️ Отредактировать вручную", key="edit_manually_btn", width='stretch')
+                                                edit = st.form_submit_button("✏️ Отредактировать вручную", key="edit_manually_btn")
                                                 if edit:
                                                     st.session_state.show_edit_plan = True
                                                     st.rerun()
@@ -1584,7 +1599,7 @@ else:
                                     )
                         
                         fig.update_layout(height=600, showlegend=False, template='plotly_dark')
-                        st.plotly_chart(fig, width='stretch')
+                        st.plotly_chart(fig)  # Убрали use_container_width
                     
                     st.caption("Пунктирная линия - плановое значение")
                 
@@ -1609,7 +1624,7 @@ else:
                         
                         if deviations_data:
                             df_deviations = pd.DataFrame(deviations_data)
-                            st.dataframe(df_deviations, width='stretch')
+                            st.dataframe(df_deviations, use_container_width=True)
                         
                         fig = go.Figure()
                         
@@ -1636,16 +1651,31 @@ else:
                             showlegend=False
                         )
                         
-                        st.plotly_chart(fig, width='stretch')
+                        st.plotly_chart(fig)  # Убрали use_container_width
                 
                 with tab3:
                     st.subheader("🤖 AI-рекомендации")
                     
+                    # Получаем свежий анализ
                     analysis = analyzer.analyze_last_entry()
                     
-                    if analysis:
-                        st.markdown(analysis.ai_advice)
+                    if analysis and analysis.ai_advice:
+                        # Отображаем AI-рекомендации
+                        if isinstance(analysis.ai_advice, str):
+                            st.markdown(analysis.ai_advice)
+                        elif isinstance(analysis.ai_advice, dict):
+                            if 'content' in analysis.ai_advice:
+                                st.markdown(analysis.ai_advice['content'])
+                            elif 'executive_summary' in analysis.ai_advice:
+                                st.markdown(analysis.ai_advice['executive_summary'])
+                            elif 'answer' in analysis.ai_advice:
+                                st.markdown(analysis.ai_advice['answer'])
+                            else:
+                                st.markdown(str(analysis.ai_advice))
+                        else:
+                            st.markdown(str(analysis.ai_advice))
                         
+                        # Отображаем обучающий контент
                         if analysis.educational_content:
                             with st.expander("🎓 Хочешь понять глубже?", expanded=False):
                                 edu = analysis.educational_content
@@ -1670,9 +1700,10 @@ else:
                                         type_ = resource.get('type', '')
                                         st.markdown(f"• **{title}** {f'— {author}' if author else ''} ({type_})")
                         
+                        # Отображаем предложения по корректировке
                         if analysis.suggested_adjustments:
                             st.markdown("---")
-                            st.subheader("📈 AI предлагает скорректировать план")
+                            st.subheader("📈 Предложения по корректировке плана")
                             
                             targets = active_plan.get('targets', {})
                             
@@ -1688,19 +1719,20 @@ else:
                                     with col3:
                                         st.markdown(f"Предлагается: {new_target:.0f}{dev.unit}")
                             
-                            # ИСПРАВЛЕНИЕ: эти кнопки вне формы, поэтому используем st.button
                             col1, col2 = st.columns(2)
                             with col1:
-                                if st.button("✅ Принять предложенные корректировки", key="accept_plan_adjustments", width='stretch'):
+                                if st.button("✅ Принять предложенные корректировки", key="accept_plan_adjustments_tab3"):
                                     if analyzer.apply_adjustments(analysis.suggested_adjustments, 'user_accepted'):
                                         st.success("✅ План успешно обновлен!")
                                         st.rerun()
                                     else:
                                         st.error("❌ Не удалось обновить план")
                             with col2:
-                                if st.button("✏️ Открыть редактирование плана", key="open_plan_edit", width='stretch'):
+                                if st.button("✏️ Открыть редактирование плана", key="open_plan_edit_tab3"):
                                     st.session_state.show_edit_plan = True
                                     st.rerun()
+                    else:
+                        st.info("Нет AI-рекомендаций для отображения")
                 
                 with tab4:
                     st.subheader("📜 История корректировок планов")
@@ -1762,7 +1794,7 @@ else:
             runway_months=runway_data.get('months', 0),
             stage=stage
         )
-        st.plotly_chart(gauge_fig, width='stretch')
+        st.plotly_chart(gauge_fig)  # Убрали use_container_width
         
         st.markdown("---")
         st.subheader("📊 Сценарии \"Что если\"")
@@ -1778,7 +1810,7 @@ else:
             key="runway_scenario"
         )
         
-        if st.button("Рассчитать сценарий", key="calc_scenario_btn", width='stretch'):
+        if st.button("Рассчитать сценарий", key="calc_scenario_btn"):
             result = engine.run_scenario(scenario)
             st.success(f"Результат: {result}")
 
@@ -1792,7 +1824,7 @@ else:
             cohorts = engine.analyze_cohorts()
             if not cohorts.empty:
                 fig = create_cohort_heatmap(cohorts)
-                st.plotly_chart(fig, width='stretch')
+                st.plotly_chart(fig)  # Убрали use_container_width
             else:
                 st.info("Недостаточно данных для когортного анализа")
             
@@ -1816,6 +1848,103 @@ else:
 
     elif st.session_state.nav_page == "🤖 AI Рекомендации":
         st.title("🤖 AI Рекомендации и задачи")
+        
+        # Получаем последний анализ из plan_analyzer
+        if st.session_state.current_company_id:
+            analyzer = PlanFactAnalyzer(st.session_state.current_company_id)
+            last_analysis = analyzer.analyze_last_entry()
+            
+            if last_analysis:
+                # Сохраняем в session_state
+                st.session_state.last_analysis = last_analysis
+                
+                with st.container():
+                    st.subheader("📋 AI-анализ последних данных")
+                    
+                    # Отображаем AI-рекомендации
+                    if last_analysis.ai_advice:
+                        if isinstance(last_analysis.ai_advice, str):
+                            st.markdown(last_analysis.ai_advice)
+                        elif isinstance(last_analysis.ai_advice, dict):
+                            if 'content' in last_analysis.ai_advice:
+                                st.markdown(last_analysis.ai_advice['content'])
+                            elif 'executive_summary' in last_analysis.ai_advice:
+                                st.markdown(last_analysis.ai_advice['executive_summary'])
+                            elif 'answer' in last_analysis.ai_advice:
+                                st.markdown(last_analysis.ai_advice['answer'])
+                            else:
+                                st.markdown(str(last_analysis.ai_advice))
+                        else:
+                            st.markdown(str(last_analysis.ai_advice))
+                    else:
+                        st.info("Нет AI-рекомендаций")
+                    
+                    # Отображаем обучающий контент
+                    if last_analysis.educational_content:
+                        with st.expander("🎓 Хочешь понять глубже?", expanded=False):
+                            edu = last_analysis.educational_content
+                            
+                            st.markdown("#### 📚 Ключевые понятия, которые нужно освоить:")
+                            for concept in edu.key_concepts:
+                                with st.container():
+                                    st.markdown(f"**{concept.get('metric', '')}**")
+                                    st.markdown(f"📖 {concept.get('explanation', '')}")
+                                    st.markdown(f"🎯 {concept.get('what_to_do', '')}")
+                                    st.markdown("---")
+                            
+                            st.markdown("#### 💡 Практические советы от ментора:")
+                            for tip in edu.practical_tips:
+                                st.markdown(f"• {tip}")
+                            
+                            if edu.resources:
+                                st.markdown("#### 📖 Рекомендую изучить:")
+                                for resource in edu.resources:
+                                    title = resource.get('title', '')
+                                    author = resource.get('author', '') if resource.get('author') else ''
+                                    type_ = resource.get('type', '')
+                                    st.markdown(f"• **{title}** {f'— {author}' if author else ''} ({type_})")
+                    
+                    # Отображаем предложения по корректировке
+                    if last_analysis.suggested_adjustments:
+                        st.markdown("---")
+                        st.subheader("📈 Предложения по корректировке плана")
+                        
+                        active_plan = analyzer.get_active_plan()
+                        targets = active_plan.get('targets', {}) if active_plan else {}
+                        
+                        for metric, new_target in last_analysis.suggested_adjustments.items():
+                            dev = next((d for d in last_analysis.deviations if d.metric == metric), None)
+                            if dev:
+                                old_target = targets.get(metric, 0)
+                                col1, col2, col3 = st.columns(3)
+                                with col1:
+                                    st.markdown(f"**{dev.metric_name_ru}**")
+                                with col2:
+                                    st.markdown(f"Текущий план: {old_target:.0f}{dev.unit}")
+                                with col3:
+                                    st.markdown(f"Предлагается: {new_target:.0f}{dev.unit}")
+                        
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            if st.button("✅ Принять предложенные корректировки", key="accept_ai_recommendations"):
+                                if analyzer.apply_adjustments(last_analysis.suggested_adjustments, 'user_accepted'):
+                                    st.success("✅ План успешно обновлен!")
+                                    st.rerun()
+                                else:
+                                    st.error("❌ Не удалось обновить план")
+                        with col2:
+                            if st.button("✏️ Открыть редактирование плана", key="open_plan_edit_ai"):
+                                st.session_state.show_edit_plan = True
+                                st.rerun()
+                    
+                    st.markdown("---")
+            else:
+                st.info("📝 Нет данных для анализа. Введите данные в разделе 'Ввод данных'.")
+        else:
+            st.warning("Сначала выберите компанию")
+        
+        # Отображаем задачи
+        st.subheader("📋 Активные задачи")
         
         tasks = engine.get_pending_tasks()
         
@@ -1858,12 +1987,12 @@ else:
                     
                     col1, col2 = st.columns(2)
                     with col1:
-                        if st.button(f"✅ Выполнено", key=f"complete_{task.get('id', 0)}_{idx}", width='stretch'):
+                        if st.button(f"✅ Выполнено", key=f"complete_{task.get('id', 0)}_{idx}"):
                             engine.complete_task(task.get('id', 0))
                             st.success("Задача выполнена!")
                             st.rerun()
         else:
-            st.info("Нет активных рекомендаций")
+            st.info("Нет активных задач")
             st.balloons()
 
     elif st.session_state.nav_page == "💳 Платежи (демо)":
@@ -1929,14 +2058,14 @@ else:
                 CVC: 123
                 """)
             
-            if st.button("💳 Создать платеж", key="create_payment_btn", width='stretch'):
+            if st.button("💳 Создать платеж", key="create_payment_btn"):
                 with st.spinner("Создание платежа..."):
                     result = payment_manager.create_payment(
                         provider_name=selected_provider,
                         amount=amount,
                         description=payment_description,
                         customer_data={
-                            'email': customer_email,                            'email': customer_email,
+                            'email': customer_email,
                             'name': customer_name,
                             'phone': customer_phone,
                             'currency': currency
@@ -1992,7 +2121,7 @@ else:
                 st.markdown("---")
                 st.markdown(f"**Итого:** ${plan['price']}/мес")
             
-            if st.button("🔄 Оформить подписку", key="subscribe_btn", width='stretch'):
+            if st.button("🔄 Оформить подписку", key="subscribe_btn"):
                 with st.spinner("Оформление подписки..."):
                     result = payment_manager.create_subscription(
                         provider_name=selected_provider,
@@ -2029,7 +2158,7 @@ else:
         with tab3:
             st.subheader("История платежей")
             
-            if st.button("📋 Показать инвойсы", key="show_invoices_btn", width='stretch'):
+            if st.button("📋 Показать инвойсы", key="show_invoices_btn"):
                 invoices = payment_manager.list_invoices(
                     provider_name=selected_provider,
                     customer_email=customer_email,
@@ -2055,7 +2184,7 @@ else:
                             st.markdown(f"**Описание:** {inv.get('description', 'Нет описания')}")
                             
                             if inv['status'] != 'paid':
-                                if st.button(f"💳 Оплатить инвойс {inv['id']}", key=f"pay_{inv['id']}_{idx}", width='stretch'):
+                                if st.button(f"💳 Оплатить инвойс {inv['id']}", key=f"pay_{inv['id']}_{idx}"):
                                     pay_result = payment_manager.pay_invoice(selected_provider, inv['id'])
                                     if pay_result['success']:
                                         st.success(pay_result['message'])
@@ -2085,7 +2214,7 @@ else:
                 st.subheader("Настройки профиля")
                 
                 new_name = st.text_input("Изменить имя", value=user.get('name', ''), key="settings_new_name")
-                if st.button("Обновить имя", key="update_name_btn", width='stretch'):
+                if st.button("Обновить имя", key="update_name_btn"):
                     st.success("Имя обновлено!")
         
         with tab2:
@@ -2120,13 +2249,13 @@ else:
             
             col1, col2 = st.columns(2)
             with col1:
-                if st.button("📥 Загрузить демо-данные", key="load_demo_data_btn", width='stretch'):
+                if st.button("📥 Загрузить демо-данные", key="load_demo_data_btn"):
                     engine.load_demo_data()
                     st.success("Демо-данные загружены!")
                     st.rerun()
             
             with col2:
-                if st.button("📤 Экспортировать отчет", key="export_report_btn", width='stretch'):
+                if st.button("📤 Экспортировать отчет", key="export_report_btn"):
                     data = engine.get_all_data()
                     report = export_report(data)
                     st.download_button(

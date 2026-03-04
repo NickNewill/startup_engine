@@ -1,24 +1,22 @@
 [
   {
-    "id": "1ca35b4d-9603-407f-827a-ba0fd18f14fd",
+    "id": "fffbe127-5ead-4cdf-afac-bdfd42575c5d",
     "company_id": "d930659a-8d04-4484-b0ec-35dc494dabc3",
-    "name": "План развития",
+    "name": "План развития2",
     "period": "год",
-    "stage": "seed",
     "goals": [
-      "Снизить CAC",
-      "Улучшить retention",
-      "План развития"
+      "100 клеинтов",
+      "MRR 100000",
+      "маржинальность 70%"
     ],
     "targets": {
-      "mrr": 10000.0,
-      "customers": 10.0,
+      "mrr": 100000.0,
+      "customers": 100.0,
       "cac": 500.0,
       "ltv": 1000.0,
-      "churn": 2.5
+      "churn": 5.0
     },
-    "created_at": "2026-03-03T19:55:25.905051",
-    "status": "active",
-    "updated_at": "2026-03-04T03:47:07.511377"
+    "created_at": "2026-03-04T19:04:48.400598",
+    "status": "active"
   }
 ]

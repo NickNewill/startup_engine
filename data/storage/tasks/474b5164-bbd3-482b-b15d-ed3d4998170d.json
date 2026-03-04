@@ -40,5 +40,35 @@
     "created_at": "2026-03-02T20:25:16.486312",
     "category": "general",
     "metrics_to_track": []
+  },
+  {
+    "id": "5",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T21:54:19.225207",
+    "category": "general",
+    "metrics_to_track": []
+  },
+  {
+    "id": "6",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T21:54:22.729280",
+    "category": "general",
+    "metrics_to_track": []
+  },
+  {
+    "id": "7",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T21:54:23.746037",
+    "category": "general",
+    "metrics_to_track": []
   }
 ]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "1",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:54:38.636913",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:02:05.260565"
+  },
+  {
+    "id": "2",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:54:43.033952",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:02:21.687169"
+  },
+  {
+    "id": "3",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:54:45.834738",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:02:37.103231"
+  },
+  {
+    "id": "4",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:56:06.563614",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T20:56:36.300359"
+  },
+  {
+    "id": "5",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:56:08.216052",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T21:14:38.343886"
+  },
+  {
+    "id": "6",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T20:56:08.844776",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:03:14.523288"
+  },
+  {
+    "id": "7",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T21:54:47.506771",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:03:54.980330"
+  },
+  {
+    "id": "8",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T21:54:50.344282",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:04:12.717572"
+  },
+  {
+    "id": "9",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T21:54:52.654640",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:04:28.809290"
+  },
+  {
+    "id": "10",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T22:00:53.050868",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:04:48.872406"
+  },
+  {
+    "id": "11",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T22:00:55.514825",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:05:06.209865"
+  },
+  {
+    "id": "12",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "completed",
+    "created_at": "2026-03-04T22:00:57.356741",
+    "category": "general",
+    "metrics_to_track": [],
+    "completed_at": "2026-03-04T22:05:26.526924"
+  },
+  {
+    "id": "13",
+    "title": "Задача из рекомендации 1",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T22:18:03.694108",
+    "category": "general",
+    "metrics_to_track": []
+  },
+  {
+    "id": "14",
+    "title": "Задача из рекомендации 2",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T22:18:07.278373",
+    "category": "general",
+    "metrics_to_track": []
+  },
+  {
+    "id": "15",
+    "title": "Задача из рекомендации 3",
+    "description": "Автоматически создано из рекомендации",
+    "priority": "medium",
+    "status": "pending",
+    "created_at": "2026-03-04T22:18:11.767320",
+    "category": "general",
+    "metrics_to_track": []
+  }
+]

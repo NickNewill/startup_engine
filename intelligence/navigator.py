@@ -23,7 +23,32 @@ from urllib3.util.retry import Retry
 
 from config.settings import Settings
 
-# Отключаем warnings для тестового контура (как в gigachat_fix.py)
+# ИМПОРТ НОВОГО ПАРСЕРА
+try:
+    from utils.gigachat_json_parser import parse_gigachat_json, DEFAULT_GIGACHAT_SCHEMA
+    PARSER_AVAILABLE = True
+except ImportError:
+    PARSER_AVAILABLE = False
+    # Заглушка для случаев, когда парсер еще не создан
+    DEFAULT_GIGACHAT_SCHEMA = {
+        "executive_summary": "",
+        "key_findings": [],
+        "recommendations": [],
+        "financial_insights": {},
+        "risk_assessment": [],
+        "action_plan": []
+    }
+    
+    def parse_gigachat_json(raw_text, limit=2000):
+        """Заглушка для парсера"""
+        return {
+            "status": "fallback",
+            "error": "Parser not available",
+            "raw_text": raw_text[:limit] if raw_text else "",
+            **deepcopy(DEFAULT_GIGACHAT_SCHEMA)
+        }
+
+# Отключаем warnings для тестового контура
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # Настройка логирования
@@ -96,26 +121,18 @@ class GigaChatToken:
     token_type: str = "Bearer"
 
 
-# Схема по умолчанию для ответов GigaChat
-DEFAULT_GIGACHAT_SCHEMA: Dict[str, Any] = {
-    "executive_summary": "",
-    "key_findings": [],
-    "recommendations": [],
-    "financial_insights": {},
-    "risk_assessment": [],
-    "action_plan": []
-}
-
+# ВНИМАНИЕ: Эти функции больше НЕ НУЖНЫ, так как они вынесены в отдельный модуль
+# Но для обратной совместимости оставляем их, но с пометкой deprecated
 
 def _truncate_text(text: str, limit: int = 2000) -> str:
-    """Обрезание текста до лимита"""
+    """Обрезание текста до лимита (DEPRECATED)"""
     if text is None:
         return ""
     return text[:limit]
 
 
 def _strip_markdown_fence(text: str) -> str:
-    """Удаление markdown-обрамления с JSON"""
+    """Удаление markdown-обрамления с JSON (DEPRECATED)"""
     if not text:
         return text
     match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text.strip(), re.IGNORECASE)
@@ -125,7 +142,7 @@ def _strip_markdown_fence(text: str) -> str:
 
 
 def _extract_balanced_json(text: str) -> Optional[str]:
-    """Извлечение сбалансированного JSON из текста"""
+    """Извлечение сбалансированного JSON из текста (DEPRECATED)"""
     if not text:
         return None
     in_string = False
@@ -163,7 +180,7 @@ def _extract_balanced_json(text: str) -> Optional[str]:
 
 
 def _replace_tokens_outside_strings(text: str, replacements: Dict[str, str]) -> str:
-    """Замена токенов вне строковых литералов"""
+    """Замена токенов вне строковых литералов (DEPRECATED)"""
     if not text:
         return text
     output: List[str] = []
@@ -209,7 +226,7 @@ def _replace_tokens_outside_strings(text: str, replacements: Dict[str, str]) -> 
 
 
 def _replace_single_quoted_strings(text: str) -> str:
-    """Замена одинарных кавычек на двойные в строковых литералах"""
+    """Замена одинарных кавычек на двойные в строковых литералах (DEPRECATED)"""
     if not text:
         return text
     pattern = re.compile(r"'([^'\\]*(?:\\.[^'\\]*)*)'")
@@ -222,7 +239,7 @@ def _replace_single_quoted_strings(text: str) -> str:
 
 
 def _repair_json_text(text: str) -> str:
-    """Восстановление поврежденного JSON"""
+    """Восстановление поврежденного JSON (DEPRECATED)"""
     if not text:
         return text
     repaired = text.strip()
@@ -237,7 +254,7 @@ def _repair_json_text(text: str) -> str:
 
 
 def _coerce_list(value: Any) -> List[Any]:
-    """Приведение к списку"""
+    """Приведение к списку (DEPRECATED)"""
     if value is None:
         return []
     if isinstance(value, list):
@@ -248,7 +265,7 @@ def _coerce_list(value: Any) -> List[Any]:
 
 
 def _normalize_recommendations_payload(value: Any) -> List[Dict[str, Any]]:
-    """Нормализация рекомендаций"""
+    """Нормализация рекомендаций (DEPRECATED)"""
     recommendations = []
     for item in _coerce_list(value):
         if isinstance(item, dict):
@@ -273,7 +290,7 @@ def _normalize_recommendations_payload(value: Any) -> List[Dict[str, Any]]:
 
 
 def _normalize_key_findings(value: Any) -> List[str]:
-    """Нормализация ключевых выводов"""
+    """Нормализация ключевых выводов (DEPRECATED)"""
     findings: List[str] = []
     if isinstance(value, dict):
         for key, item in value.items():
@@ -295,7 +312,7 @@ def _normalize_key_findings(value: Any) -> List[str]:
 
 
 def _normalize_risk_assessment(value: Any) -> List[Dict[str, Any]]:
-    """Нормализация оценки рисков"""
+    """Нормализация оценки рисков (DEPRECATED)"""
     risks: List[Dict[str, Any]] = []
     if isinstance(value, dict):
         for risk_type, risk_desc in value.items():
@@ -327,7 +344,7 @@ def _normalize_risk_assessment(value: Any) -> List[Dict[str, Any]]:
 
 
 def _normalize_action_plan(value: Any) -> List[Dict[str, Any]]:
-    """Нормализация плана действий"""
+    """Нормализация плана действий (DEPRECATED)"""
     actions: List[Dict[str, Any]] = []
     for item in _coerce_list(value):
         if isinstance(item, dict):
@@ -346,7 +363,7 @@ def _normalize_action_plan(value: Any) -> List[Dict[str, Any]]:
 
 
 def _normalize_gigachat_payload(parsed: Any) -> Dict[str, Any]:
-    """Нормализация ответа GigaChat"""
+    """Нормализация ответа GigaChat (DEPRECATED)"""
     normalized = deepcopy(DEFAULT_GIGACHAT_SCHEMA)
     if isinstance(parsed, dict):
         normalized.update(parsed)
@@ -391,8 +408,13 @@ def _normalize_gigachat_payload(parsed: Any) -> Dict[str, Any]:
     return normalized
 
 
-def parse_gigachat_json(raw_text: str, raw_text_limit: int = 2000) -> Dict[str, Any]:
-    """Парсинг ответа GigaChat в строго типизированный dict."""
+def parse_gigachat_json_old(raw_text: str, raw_text_limit: int = 2000) -> Dict[str, Any]:
+    """Парсинг ответа GigaChat (DEPRECATED)"""
+    if PARSER_AVAILABLE:
+        # Если новый парсер доступен, используем его
+        return parse_gigachat_json(raw_text, raw_text_limit)
+    
+    # Иначе используем старую реализацию
     if raw_text is None:
         logger.warning("⚠️ GigaChat: JSON parse stage=fallback (empty response)")
         return {
@@ -438,7 +460,7 @@ def parse_gigachat_json(raw_text: str, raw_text_limit: int = 2000) -> Dict[str, 
 
 def get_giga_chat_session(verify_ssl: Union[bool, str] = False) -> requests.Session:
     """
-    Создание сессии с отключенной SSL проверкой (из gigachat_fix.py)
+    Создание сессии с отключенной SSL проверкой
     
     Args:
         verify_ssl: Настройка SSL верификации
@@ -448,10 +470,10 @@ def get_giga_chat_session(verify_ssl: Union[bool, str] = False) -> requests.Sess
     """
     session = requests.Session()
     
-    # Отключаем SSL проверку (как в gigachat_fix.py)
+    # Отключаем SSL проверку
     session.verify = verify_ssl
     
-    # Настраиваем ретраи (как в gigachat_fix.py)
+    # Настраиваем ретраи
     retry_strategy = Retry(
         total=3,
         backoff_factor=1,
@@ -468,17 +490,16 @@ def get_giga_chat_session(verify_ssl: Union[bool, str] = False) -> requests.Sess
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     
+    logger.info(f"Создана сессия с verify_ssl={verify_ssl}")
     return session
 
 
 def patch_gigachat_connection():
     """
-    Патч для проблем с SSL соединением (из gigachat_fix.py)
+    Патч для проблем с SSL соединением
     Применяет обходные пути для проблем с сертификатами
     """
-    # Создаем нестандартный SSL контекст
     try:
-        # Пытаемся создать SSL контекст с ослабленной проверкой
         import ssl
         ssl._create_default_https_context = ssl._create_unverified_context
         logger.info("✅ Applied SSL context patch (unverified)")
@@ -515,11 +536,13 @@ class GigaChatNavigator:
         self.max_retries = 3
         self.retry_delay = 1  # секунды
         
-        # Пути к сертификатам (из gigachat_analyst.py)
+        logger.info(f"Инициализация GigaChatNavigator для компании {company_id}, demo_mode={self.demo_mode}")
+        
+        # Пути к сертификатам
         self.cert_paths = self._check_certificates()
         self.verify_ssl = self._get_ssl_verify_setting()
         
-        # Применяем патч для SSL если нужно (из gigachat_fix.py)
+        # Применяем патч для SSL если нужно
         if not self.verify_ssl:
             patch_gigachat_connection()
         
@@ -582,22 +605,25 @@ class GigaChatNavigator:
         """
         # Если есть сертификаты, используем первый как основной
         if self.cert_paths:
+            logger.info(f"Используется сертификат: {self.cert_paths[0]}")
             return self.cert_paths[0]
         
         # Проверяем настройки из .env
         env_verify = os.getenv("GIGACHAT_VERIFY_SSL", "false").lower()
         if env_verify == "true":
+            logger.info("SSL верификация включена (системные сертификаты)")
             return True
         elif env_verify and os.path.exists(env_verify):
+            logger.info(f"SSL верификация с сертификатом: {env_verify}")
             return env_verify
         
         # По умолчанию отключаем SSL проверку (для разработки)
+        logger.warning("SSL верификация отключена")
         return False
     
     def _create_robust_session(self) -> requests.Session:
         """
         Создание сессии с настройками для надежной работы
-        Использует get_giga_chat_session из gigachat_fix.py
         """
         session = get_giga_chat_session(self.verify_ssl)
         
@@ -610,7 +636,9 @@ class GigaChatNavigator:
     
     def _generate_rquid(self) -> str:
         """Генерация уникального RqUID для запроса"""
-        return str(uuid.uuid4())
+        rquid = str(uuid.uuid4())
+        logger.debug(f"Сгенерирован RqUID: {rquid}")
+        return rquid
     
     def _get_access_token(self) -> Optional[str]:
         """Получение access token для GigaChat API"""
@@ -620,12 +648,15 @@ class GigaChatNavigator:
         
         # Проверяем, не истек ли текущий токен
         if self.current_token and self.current_token.expires_at > datetime.now():
+            logger.info("Используется существующий токен")
             return self.current_token.access_token
         
         # Проверка наличия client_id и client_secret
         if not self.settings.GIGACHAT_CLIENT_ID or not self.settings.GIGACHAT_CLIENT_SECRET:
             logger.error("❌ GigaChat: Client ID or Client Secret not configured")
             return None
+        
+        logger.info("Получение нового токена GigaChat")
         
         for attempt in range(self.max_retries):
             try:
@@ -646,12 +677,16 @@ class GigaChatNavigator:
                     "scope": self.settings.GIGACHAT_SCOPE
                 }
                 
+                logger.debug(f"Auth URL: {self.settings.GIGACHAT_AUTH_URL}")
+                
                 response = self.session.post(
                     self.settings.GIGACHAT_AUTH_URL,
                     headers=headers,
                     data=data,
                     timeout=30
                 )
+                
+                logger.info(f"Ответ на получение токена: статус {response.status_code}")
                 
                 if response.status_code == 200:
                     token_data = response.json()
@@ -686,10 +721,12 @@ class GigaChatNavigator:
                         error_msg += " - возможно проблема с сертификатами"
                     logger.error(error_msg)
                     
+                    if response.text:
+                        logger.error(f"Ответ сервера: {response.text[:200]}")
+                    
             except requests.exceptions.SSLError as e:
                 logger.error(f"SSL ошибка при получении токена: {e}")
                 logger.info("💡 Применяем обходной путь для SSL...")
-                # Применяем патч на лету
                 patch_gigachat_connection()
             except requests.exceptions.Timeout:
                 logger.warning(f"Таймаут при получении токена (попытка {attempt + 1})")
@@ -700,6 +737,7 @@ class GigaChatNavigator:
             
             # Пауза перед следующей попыткой
             if attempt < self.max_retries - 1:
+                logger.info(f"Пауза {self.retry_delay * (attempt + 1)} секунд перед следующей попыткой")
                 time.sleep(self.retry_delay * (attempt + 1))
         
         logger.error("❌ Не удалось получить токен GigaChat после всех попыток")
@@ -710,18 +748,25 @@ class GigaChatNavigator:
         
         self.usage_stats["total_requests"] += 1
         
+        logger.info(f"=== ЗАПРОС К GIGACHAT ===")
+        logger.info(f"Длина промпта: {len(prompt)} символов")
+        logger.info(f"max_tokens: {max_tokens}, temperature: {temperature}")
+        logger.debug(f"Промпт (первые 500 символов):\n{prompt[:500]}...")
+        
         if self.demo_mode:
+            logger.info("Демо-режим, возвращаем mock-ответ")
             self.usage_stats["fallback_used"] += 1
             return self._get_mock_response(prompt)
         
         token = self._get_access_token()
         if not token:
+            logger.error("Не удалось получить токен")
             self.usage_stats["failed_requests"] += 1
             return None
         
         for attempt in range(self.max_retries):
             try:
-                logger.info(f"Отправка запроса к GigaChat (попытка {attempt + 1})")
+                logger.info(f"Отправка запроса к GigaChat (попытка {attempt + 1}/{self.max_retries})")
                 
                 headers = {
                     "Authorization": f"Bearer {token}",
@@ -741,6 +786,9 @@ class GigaChatNavigator:
                     "max_tokens": max_tokens
                 }
                 
+                logger.debug(f"URL: {self.settings.GIGACHAT_BASE_URL}/chat/completions")
+                logger.debug(f"Headers: { {k: v[:20] + '...' if k == 'Authorization' else v for k, v in headers.items()} }")
+                
                 response = self.session.post(
                     f"{self.settings.GIGACHAT_BASE_URL}/chat/completions",
                     headers=headers,
@@ -748,8 +796,11 @@ class GigaChatNavigator:
                     timeout=30
                 )
                 
+                logger.info(f"Ответ от GigaChat: статус {response.status_code}")
+                
                 if response.status_code == 200:
                     result = response.json()
+                    logger.debug(f"Результат: {json.dumps(result, indent=2, ensure_ascii=False)[:500]}...")
                     
                     if "choices" in result and len(result["choices"]) > 0:
                         content = result["choices"][0]["message"]["content"]
@@ -757,20 +808,35 @@ class GigaChatNavigator:
                         # Обновляем статистику
                         self.usage_stats["successful_requests"] += 1
                         if "usage" in result:
-                            self.usage_stats["tokens_total"] += result["usage"].get("total_tokens", 0)
+                            tokens = result["usage"].get("total_tokens", 0)
+                            self.usage_stats["tokens_total"] += tokens
+                            logger.info(f"Использовано токенов: {tokens}")
                         
                         logger.info(f"✅ Успешный ответ от GigaChat, длина: {len(content)} символов")
+                        logger.debug(f"Содержимое ответа (первые 500 символов):\n{content[:500]}...")
                         
-                        # Пытаемся распарсить как JSON, если не получается - возвращаем как текст
+                        # ИСПОЛЬЗУЕМ НОВЫЙ ПАРСЕР ДЛЯ JSON ОТВЕТОВ
                         try:
-                            parsed = json.loads(content)
-                            logger.info("✅ GigaChat: JSON parse stage=direct")
-                            normalized = _normalize_gigachat_payload(parsed)
-                            normalized["tokens"] = result.get("usage", {}).get("total_tokens", 0)
-                            return normalized
-                        except json.JSONDecodeError:
-                            # Если не JSON, возвращаем как есть
-                            logger.info("✅ GigaChat: returning as plain text")
+                            # Пытаемся распарсить как JSON с помощью нового парсера
+                            logger.info("Попытка парсинга ответа как JSON")
+                            parsed_response = parse_gigachat_json(content)
+                            
+                            # Если парсер вернул статус fallback, значит это не JSON
+                            if parsed_response.get("status") == "fallback":
+                                logger.info("✅ GigaChat: returning as plain text (not JSON)")
+                                return content
+                            
+                            # Добавляем информацию о токенах
+                            if "tokens" not in parsed_response and "usage" in result:
+                                parsed_response["tokens"] = result["usage"].get("total_tokens", 0)
+                            
+                            logger.info("✅ GigaChat: successfully parsed JSON response")
+                            logger.debug(f"Распарсенный JSON: {json.dumps(parsed_response, indent=2, ensure_ascii=False)[:500]}...")
+                            return parsed_response
+                            
+                        except Exception as e:
+                            # Если что-то пошло не так с парсером, возвращаем как есть
+                            logger.warning(f"⚠️ GigaChat: parser error, returning as plain text: {e}")
                             return content
                     else:
                         logger.warning("Пустой ответ от GigaChat: нет choices")
@@ -778,6 +844,8 @@ class GigaChatNavigator:
                         return None
                 else:
                     logger.error(f"Ошибка GigaChat API. Статус: {response.status_code}")
+                    if response.text:
+                        logger.error(f"Ответ сервера: {response.text[:500]}")
                     
             except requests.exceptions.SSLError as e:
                 logger.error(f"SSL ошибка при запросе: {e}")
@@ -792,13 +860,17 @@ class GigaChatNavigator:
             
             # Пауза перед следующей попыткой
             if attempt < self.max_retries - 1:
-                time.sleep(self.retry_delay * (attempt + 1))
+                wait_time = self.retry_delay * (attempt + 1)
+                logger.info(f"Пауза {wait_time} секунд перед следующей попыткой")
+                time.sleep(wait_time)
         
+        logger.error("❌ Не удалось получить ответ от GigaChat после всех попыток")
         self.usage_stats["failed_requests"] += 1
         return None
     
     def _get_mock_response(self, prompt: str) -> Dict[str, Any]:
         """Генерация mock ответа для демо режима"""
+        logger.info("Генерация mock-ответа")
         return {
             "executive_summary": "Это демо-анализ SaaS компании. В реальном режиме здесь был бы ответ от GigaChat AI. Проверьте настройки GIGACHAT_CLIENT_ID и GIGACHAT_CLIENT_SECRET.",
             "key_findings": [
@@ -863,14 +935,22 @@ class GigaChatNavigator:
         if result is None:
             return "Не удалось получить анализ ситуации"
         
+        # Обработка результата в зависимости от типа
         if isinstance(result, str):
             return result
         elif isinstance(result, dict):
+            # Если пришел JSON, пытаемся извлечь нужное поле
             if 'content' in result:
                 return result['content']
-            elif 'executive_summary' in result:
+            elif 'executive_summary' in result and result['executive_summary']:
                 return result['executive_summary']
+            elif 'answer' in result:
+                return result['answer']
             else:
+                # Возвращаем первый найденный строковый ключ
+                for key, value in result.items():
+                    if isinstance(value, str) and len(value) > 50:
+                        return value
                 return str(result)
         else:
             return str(result)
@@ -1130,6 +1210,7 @@ class GigaChatNavigator:
     
     def get_usage_stats(self) -> Dict[str, Any]:
         """Получение статистики использования"""
+        logger.info(f"Статистика использования: {self.usage_stats}")
         return self.usage_stats
     
     def get_certificate_status(self) -> Dict[str, Any]:
@@ -1145,6 +1226,7 @@ class GigaChatNavigator:
         """Очистка кэша"""
         self.cache.clear()
         self.current_token = None
+        logger.info("Кэш очищен")
 
 
 # Глобальный экземпляр для использования в приложении
@@ -1212,6 +1294,8 @@ def test_gigachat_connection() -> Dict[str, Any]:
         overall_status = "config_ok_but_no_token"
     else:
         overall_status = "not_configured"
+    
+    logger.info(f"Результат теста подключения: {overall_status}")
     
     return {
         "config": config_status,

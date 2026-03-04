@@ -15,6 +15,16 @@ from intelligence.navigator import GigaChatNavigator
 from data.repository import Repository
 from config.constants import StartupStage, STAGE_THRESHOLDS
 
+# Добавляем импорт парсера для возможного прямого использования
+try:
+    from utils.gigachat_json_parser import parse_gigachat_json, DEFAULT_GIGACHAT_SCHEMA
+    PARSER_AVAILABLE = True
+except ImportError:
+    PARSER_AVAILABLE = False
+    def parse_gigachat_json(text, *args, **kwargs):
+        return {"error": "Parser not available", "raw_text": text[:200] if text else ""}
+
+# Настройка логирования
 logger = logging.getLogger(__name__)
 
 
@@ -136,10 +146,15 @@ class PlanFactAnalyzer:
         self.history = self.repo.load_company_history(company_id)
         self.plans = self.repo.load_plans(company_id)
         self.adjustments = []  # Временное хранилище для корректировок
+        
+        logger.info(f"PlanFactAnalyzer инициализирован для компании {company_id}")
+        logger.info(f"История: {len(self.history)} записей, Планов: {len(self.plans)}")
     
     def get_active_plan(self) -> Optional[Dict]:
         """Получение активного плана"""
-        return next((p for p in self.plans if p.get('status') == 'active'), None)
+        active = next((p for p in self.plans if p.get('status') == 'active'), None)
+        logger.info(f"Активный план: {active.get('name') if active else 'None'}")
+        return active
     
     def get_stage_plan_template(self, stage: str) -> Dict:
         """Получение шаблона плана для конкретной стадии"""
@@ -216,6 +231,7 @@ class PlanFactAnalyzer:
         if metric_key in raw_data:
             val = raw_data.get(metric_key)
             if isinstance(val, (int, float)):
+                logger.debug(f"Извлечено {metric_key} из прямого поиска: {val}")
                 return float(val)
         
         # Поиск по специфичным путям для разных стадий
@@ -259,14 +275,18 @@ class PlanFactAnalyzer:
             val = self._get_nested_value(raw_data, path)
             if val is not None:
                 if isinstance(val, (int, float)):
+                    logger.debug(f"Извлечено {metric_key} из пути {path}: {val}")
                     return float(val)
                 # Если это строка, пытаемся конвертировать
                 if isinstance(val, str):
                     try:
-                        return float(val)
+                        float_val = float(val)
+                        logger.debug(f"Извлечено {metric_key} из строки {path}: {float_val}")
+                        return float_val
                     except ValueError:
                         pass
         
+        logger.debug(f"Не удалось извлечь {metric_key} из данных")
         return None
     
     def _find_metric_for_field(self, field_path: str, stage: str) -> Dict:
@@ -291,6 +311,9 @@ class PlanFactAnalyzer:
         Returns:
             True если успешно
         """
+        logger.info(f"Запись фактических метрик для компании {self.company_id}, период: {period}")
+        logger.debug(f"Сырые данные: {raw_data}")
+        
         # Создаем запись с правильной структурой
         entry = {
             'date': datetime.now().isoformat(),
@@ -302,32 +325,56 @@ class PlanFactAnalyzer:
         
         # Добавляем также вычисленные метрики для удобства
         # Извлекаем ключевые метрики из raw_data
+        extracted_metrics = {}
         for metric_key in self.KEY_METRICS.keys():
             value = self._extract_metric_value(raw_data, metric_key)
             if value is not None:
                 entry[metric_key] = value
+                extracted_metrics[metric_key] = value
+        
+        logger.info(f"Извлеченные метрики: {extracted_metrics}")
         
         self.repo.add_history_entry(self.company_id, entry)
         
+        # Обновляем историю
+        self.history = self.repo.load_company_history(self.company_id)
+        logger.info(f"История обновлена, теперь {len(self.history)} записей")
+        
         # Автоматический анализ после записи
-        self.analyze_last_entry()
+        analysis = self.analyze_last_entry()
+        if analysis:
+            logger.info("Анализ последней записи выполнен успешно")
+        else:
+            logger.warning("Не удалось выполнить анализ последней записи")
         
         return True
     
     def analyze_last_entry(self) -> Optional[PeriodAnalysis]:
         """Анализ последней записи"""
-        if not self.history or len(self.history) < 2:
+        logger.info("Начало analyze_last_entry")
+        
+        if not self.history or len(self.history) < 1:
+            logger.warning(f"Недостаточно истории для анализа: {len(self.history) if self.history else 0} записей")
             return None
         
         last_entry = self.history[-1]
+        logger.debug(f"Последняя запись от {last_entry.get('date')}")
+        
         active_plan = self.get_active_plan()
         
         if not active_plan:
+            logger.warning("Нет активного плана для анализа")
             return None
         
+        logger.info(f"Активный план: {active_plan.get('name')}")
+        
         deviations = self._calculate_deviations(last_entry, active_plan)
+        logger.info(f"Рассчитано отклонений: {len(deviations)}")
+        
         summary = self._generate_summary(deviations)
         ai_advice = self._get_ai_advice(deviations, last_entry)
+        logger.info(f"AI совет получен, длина: {len(ai_advice) if ai_advice else 0}")
+        
         adjustments = self._suggest_adjustments(deviations, active_plan)
         educational_content = self._generate_educational_content(deviations)
         
@@ -348,6 +395,7 @@ class PlanFactAnalyzer:
         
         # Сохраняем анализ в историю AI советов
         self._save_analysis(analysis)
+        logger.info(f"Анализ сохранен, ID: {analysis.analysis_id}")
         
         return analysis
     
@@ -356,6 +404,8 @@ class PlanFactAnalyzer:
         deviations = []
         targets = plan.get('targets', {})
         raw_data = actual.get('raw_data', {})
+        
+        logger.debug(f"Расчет отклонений. Цели: {targets}")
         
         for metric_key, metric_info in self.KEY_METRICS.items():
             # Извлекаем фактическое значение
@@ -366,12 +416,15 @@ class PlanFactAnalyzer:
                 val = actual.get(metric_key)
                 if isinstance(val, (int, float)):
                     actual_value = float(val)
+                    logger.debug(f"Значение {metric_key} взято из actual: {actual_value}")
             
             # Если все еще None, пропускаем
             if actual_value is None:
+                logger.debug(f"Метрика {metric_key} не найдена, пропускаем")
                 continue
             
             planned = targets.get(metric_key, 0)
+            logger.debug(f"Метрика {metric_key}: факт={actual_value}, план={planned}")
             
             if planned == 0:
                 deviation_abs = actual_value
@@ -418,6 +471,7 @@ class PlanFactAnalyzer:
                 unit=metric_info['unit']
             )
             deviations.append(deviation)
+            logger.debug(f"Отклонение: {metric_key}, {deviation_pct:+.1f}%, severity={severity}, trend={trend}")
         
         return deviations
     
@@ -450,11 +504,14 @@ class PlanFactAnalyzer:
         relative_slope = slope / avg_value
         
         if relative_slope > 0.05:
-            return 'improving'
+            trend = 'improving'
         elif relative_slope < -0.05:
-            return 'worsening'
+            trend = 'worsening'
         else:
-            return 'stable'
+            trend = 'stable'
+        
+        logger.debug(f"Тренд для {metric}: {trend} (slope={relative_slope:.3f})")
+        return trend
     
     def _generate_summary(self, deviations: List[PlanFactDeviation]) -> str:
         """Генерация краткого summary"""
@@ -519,63 +576,77 @@ class PlanFactAnalyzer:
         critical_devs = [d for d in deviations if d.severity == 'critical']
         warning_devs = [d for d in deviations if d.severity == 'warning']
         
-        # Если нет отклонений, хвалим
-        if not critical_devs and not warning_devs:
-            return "✅ Отличная работа! Все ключевые метрики в рамках плана. Продолжайте в том же духе! Если хотите ускорить рост, подумайте о реферальной программе или апселлах."
+        logger.info(f"Получение AI-совета: критических={len(critical_devs)}, предупреждений={len(warning_devs)}")
         
-        # Формируем информацию об отклонениях для промпта (более читаемый формат)
+        # ВСЕГДА отправляем запрос к GigaChat, даже если нет отклонений
+        # Формируем информацию об отклонениях для промпта
         deviations_text = ""
-        if critical_devs:
-            deviations_text += "КРИТИЧЕСКИЕ ОТКЛОНЕНИЯ:\n"
-            for d in critical_devs:
-                deviations_text += f"- {d.metric_name_ru}: план {d.planned:.0f}{d.unit}, факт {d.actual:.0f}{d.unit}, отклонение {d.deviation_pct:+.1f}%, тренд {self._translate_trend(d.trend)}\n"
+        if critical_devs or warning_devs:
+            if critical_devs:
+                deviations_text += "КРИТИЧЕСКИЕ ОТКЛОНЕНИЯ:\n"
+                for d in critical_devs:
+                    deviations_text += f"- {d.metric_name_ru}: план {d.planned:.0f}{d.unit}, факт {d.actual:.0f}{d.unit}, отклонение {d.deviation_pct:+.1f}%, тренд {self._translate_trend(d.trend)}\n"
+            
+            if warning_devs:
+                deviations_text += "\nПРЕДУПРЕЖДЕНИЯ:\n"
+                for d in warning_devs:
+                    deviations_text += f"- {d.metric_name_ru}: план {d.planned:.0f}{d.unit}, факт {d.actual:.0f}{d.unit}, отклонение {d.deviation_pct:+.1f}%, тренд {self._translate_trend(d.trend)}\n"
+        else:
+            deviations_text = "Все ключевые метрики в рамках плана. Отклонений нет."
         
-        if warning_devs:
-            deviations_text += "\nПРЕДУПРЕЖДЕНИЯ:\n"
-            for d in warning_devs:
-                deviations_text += f"- {d.metric_name_ru}: план {d.planned:.0f}{d.unit}, факт {d.actual:.0f}{d.unit}, отклонение {d.deviation_pct:+.1f}%, тренд {self._translate_trend(d.trend)}\n"
+        logger.debug(f"Текст отклонений для промпта:\n{deviations_text}")
         
-        # Формируем промпт для GigaChat (без JSON, просто текст)
+        # Формируем промпт для GigaChat
         prompt = f"""
 Ты - опытный бизнесмен и ментор стартапов с 20-летним опытом в SaaS.
 
-Проанализируй отклонения план-факт в стартапе по 6 ключевым метрикам SaaS:
+Проанализируй ситуацию в стартапе по 6 ключевым метрикам SaaS:
 
 {deviations_text}
 
 Дай конкретные рекомендации в формате обычного текста (не JSON):
-1. Что делать с критическими отклонениями? (конкретные действия)
+1. Что делать с текущей ситуацией? (конкретные действия)
 2. Какие метрики требуют внимания в первую очередь?
 3. Какие действия предпринять для улучшения ситуации?
 
 Ответ дай на русском языке, как опытный наставник - честно, прямо, но поддерживающе.
 """
         
+        logger.info(f"Отправка промпта в GigaChat (длина: {len(prompt)} символов)")
+        
         ai_response = self.navigator._make_gigachat_request(prompt)
         
-        # Обработка ответа - гарантированно возвращаем строку
+        logger.info(f"Получен ответ от GigaChat, тип: {type(ai_response)}")
+        
+        # Обработка ответа
         if ai_response is not None:
-            # Если ответ - строка, возвращаем как есть
             if isinstance(ai_response, str):
+                logger.info(f"✅ Ответ - строка, длина: {len(ai_response)} символов")
+                logger.debug(f"Ответ (первые 200 символов): {ai_response[:200]}...")
                 return ai_response
-            # Если ответ - словарь, пытаемся извлечь content
             elif isinstance(ai_response, dict):
-                if 'content' in ai_response:
+                logger.info(f"Ответ - словарь, ключи: {list(ai_response.keys())}")
+                # Проверяем стандартные поля
+                if 'content' in ai_response and isinstance(ai_response['content'], str):
+                    logger.info("Извлечен content из ответа")
                     return ai_response['content']
-                elif 'choices' in ai_response and len(ai_response['choices']) > 0:
-                    choice = ai_response['choices'][0]
-                    if isinstance(choice, dict):
-                        if 'message' in choice:
-                            return choice['message'].get('content', str(ai_response))
-                        elif 'text' in choice:
-                            return choice['text']
-                # Если ничего не нашли, конвертируем в строку
+                elif 'executive_summary' in ai_response and isinstance(ai_response['executive_summary'], str):
+                    logger.info("Извлечен executive_summary из ответа")
+                    return ai_response['executive_summary']
+                elif 'answer' in ai_response and isinstance(ai_response['answer'], str):
+                    logger.info("Извлечен answer из ответа")
+                    return ai_response['answer']
+                elif 'text' in ai_response and isinstance(ai_response['text'], str):
+                    logger.info("Извлечен text из ответа")
+                    return ai_response['text']
+                # Если ничего не нашли, возвращаем строковое представление
+                logger.warning("Не найдены стандартные поля, возвращаем str(ai_response)")
                 return str(ai_response)
-            # Если что-то другое, конвертируем в строку
             else:
+                logger.warning(f"Неожиданный тип ответа: {type(ai_response)}, возвращаем str()")
                 return str(ai_response)
         
-        # Запасной вариант
+        logger.warning("Ответ от GigaChat отсутствует (None), используем fallback")
         return self._get_fallback_advice(deviations)
     
     def _format_deviations_for_prompt(self, deviations: List[PlanFactDeviation]) -> str:
@@ -621,6 +692,7 @@ class PlanFactAnalyzer:
     
     def _get_fallback_advice(self, deviations: List[PlanFactDeviation]) -> str:
         """Запасной вариант совета (без API)"""
+        logger.info("Используется fallback совет")
         critical = [d for d in deviations if d.severity == 'critical']
         
         advice = "📋 **Рекомендации по улучшению:**\n\n"
@@ -672,6 +744,7 @@ class PlanFactAnalyzer:
                             # Предлагаем скорректировать план на основе среднего
                             new_target = np.mean(values) * 1.05  # +5% к среднему
                             adjustments[dev.metric] = round(new_target, -2 if dev.metric in ['mrr', 'ltv', 'cac'] else -1)
+                            logger.info(f"Предложена корректировка {dev.metric}: {new_target:.0f}")
         
         return adjustments
     
@@ -693,6 +766,7 @@ class PlanFactAnalyzer:
         }
         
         self.repo.add_advice(self.company_id, advice)
+        logger.info(f"Анализ сохранен в репозиторий, ID: {analysis.analysis_id}")
     
     def apply_adjustments(self, adjustments: Dict[str, float], reason: str = 'user_accepted') -> bool:
         """

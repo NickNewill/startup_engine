@@ -6,6 +6,7 @@
 import os
 from dotenv import load_dotenv
 from typing import Dict, Any
+import logging
 
 load_dotenv()
 
@@ -69,13 +70,18 @@ class Settings:
     @classmethod
     def get_gigachat_config(cls) -> dict:
         """Получение конфигурации GigaChat"""
-        return {
-            "client_id": cls.GIGACHAT_CLIENT_ID,
-            "client_secret": cls.GIGACHAT_CLIENT_SECRET,
+        config = {
+            "client_id": "***" + cls.GIGACHAT_CLIENT_ID[-4:] if cls.GIGACHAT_CLIENT_ID else "",
+            "client_secret": "***" + cls.GIGACHAT_CLIENT_SECRET[-4:] if cls.GIGACHAT_CLIENT_SECRET else "",
             "scope": cls.GIGACHAT_SCOPE,
             "auth_url": cls.GIGACHAT_AUTH_URL,
-            "base_url": cls.GIGACHAT_BASE_URL
+            "base_url": cls.GIGACHAT_BASE_URL,
+            "configured": cls.is_gigachat_configured()
         }
+        # Логируем конфигурацию (без секретов)
+        logger = logging.getLogger(__name__)
+        logger.info(f"GigaChat конфигурация: {config}")
+        return config
     
     @classmethod
     def get_stage_thresholds(cls, stage: str) -> Dict[str, Any]:

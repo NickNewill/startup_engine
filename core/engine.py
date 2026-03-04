@@ -14,6 +14,15 @@ import uuid
 import streamlit as st
 import logging
 
+# Добавляем импорт парсера на случай прямого использования
+try:
+    from utils.gigachat_json_parser import parse_gigachat_json, DEFAULT_GIGACHAT_SCHEMA
+    PARSER_AVAILABLE = True
+except ImportError:
+    PARSER_AVAILABLE = False
+    def parse_gigachat_json(text, *args, **kwargs):
+        return {"error": "Parser not available", "raw_text": text[:200] if text else ""}
+
 logger = logging.getLogger(__name__)
 
 
@@ -529,7 +538,7 @@ class StartupEngine:
             }
             return advice_templates.get(stage, advice_templates["pre_seed"])
         else:
-            # Реальный GigaChat
+            # Реальный GigaChat - navigator уже использует новый парсер
             return self.navigator.analyze_situation(self.company_data)
     
     def get_recommendations(self, limit: int = 5) -> List[Dict]:
