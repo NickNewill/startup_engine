@@ -51,6 +51,9 @@ coverage.xml
 htmlcov/
 .pytest_cache/
 
+# Python build artifacts
+*.egg-info/
+
 # Internal tooling
 .codegraph/
 .omo/
